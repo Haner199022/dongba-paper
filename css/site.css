@@ -1,0 +1,268 @@
+/* ============================================================
+   Dongba Paper — shared site stylesheet
+   Palette reused from the workshop deck.
+   ============================================================ */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --brand:#7a4a2b;        /* bark brown */
+  --brand-dk:#5d3820;     /* deep brown */
+  --accent:#b9762f;       /* ochre */
+  --accent-dk:#9c5f20;
+  --paper:#f7f2e8;        /* paper cream */
+  --paper-2:#efe6d4;
+  --ink:#241c15;
+  --muted:#6b6256;
+  --en:#9b8f7d;           /* english secondary */
+  --line:#e4dcc9;
+  --maxw:1080px;
+  --serif:"Songti SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--accent-dk);text-decoration:none}
+a:hover{text-decoration:underline}
+.en{color:var(--en);font-weight:400}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- top nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(122,74,43,.97);backdrop-filter:saturate(140%) blur(4px);
+  color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+.nav .bar{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;gap:18px;padding:13px 24px}
+.nav .brand{font-family:var(--serif);font-weight:700;font-size:21px;color:#fff;white-space:nowrap}
+.nav .brand small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:1.5px;color:#e9d8c5;font-weight:400}
+.nav .links{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.nav .links a{color:#f0e2d2;padding:7px 12px;border-radius:8px;font-size:15px;transition:background .15s}
+.nav .links a:hover{background:rgba(255,255,255,.14);text-decoration:none}
+.nav .links a.active{background:var(--accent);color:#fff}
+.nav .links a small{display:block;font-size:10px;letter-spacing:.6px;color:#e9d8c5;text-align:center}
+.nav .links a.active small{color:#fff}
+.nav .burger{display:none;margin-left:auto;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;line-height:1}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:74vh;display:flex;align-items:flex-end;color:#fff;
+  background:#3a2414 center/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,24,12,.15) 0%,rgba(40,24,12,.78) 100%)}
+.hero .inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;width:100%;padding:0 24px 56px}
+.hero .kicker{color:var(--accent);font-weight:700;letter-spacing:3px;font-size:14px;text-transform:uppercase;margin-bottom:14px}
+.hero h1{font-family:var(--serif);font-size:60px;line-height:1.1;font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.hero h1 .en{display:block;color:#f0e2d2;font-size:30px;font-weight:600;margin-top:6px}
+.hero .tag{margin-top:18px;font-size:19px;color:#f3e9da;max-width:680px}
+.hero.small{min-height:46vh}
+.hero.small h1{font-size:46px}
+
+/* ---------- generic section ---------- */
+.section{padding:64px 0}
+.section.alt{background:var(--paper-2)}
+.section h2{font-family:var(--serif);font-size:34px;font-weight:800;color:var(--brand-dk);line-height:1.2}
+.section h2 .en{display:block;font-size:18px;color:var(--en);font-weight:500;margin-top:3px}
+.section .lead{font-size:20px;color:#3c332a;margin-top:18px;max-width:760px}
+.section p{margin-top:14px;max-width:760px}
+.section p .en{display:block;font-size:15px;margin-top:2px}
+.eyebrow{color:var(--accent-dk);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase}
+
+/* ---------- cards (home section links) ---------- */
+.card-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:34px}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  transition:transform .18s,box-shadow .18s;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(93,56,32,.18);text-decoration:none}
+.card .thumb{height:180px;background:var(--paper-2) center/cover no-repeat}
+.card .body{padding:20px 22px}
+.card .body h3{font-family:var(--serif);font-size:23px;color:var(--brand-dk)}
+.card .body h3 .en{display:block;font-size:14px;color:var(--en);font-weight:500;margin-top:2px}
+.card .body p{font-size:15px;color:var(--muted);margin-top:8px}
+
+/* ---------- figure ---------- */
+.figure{margin:30px 0}
+.figure img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(93,56,32,.14)}
+.figure figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+.figure figcaption .en{display:inline;color:var(--en)}
+
+/* ---------- split (text + image) ---------- */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:34px}
+.split.rev .txt{order:2}
+.split .txt h3{font-family:var(--serif);font-size:25px;color:var(--brand-dk);margin-bottom:6px}
+.split .txt h3 .en{display:block;font-size:14px;color:var(--en);font-weight:500}
+.split img{width:100%;border-radius:14px;border:1px solid var(--line);box-shadow:0 12px 32px rgba(93,56,32,.16)}
+.split .cap{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* ---------- compare ---------- */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.compare .col{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px}
+.compare .col.hl{border-color:var(--accent);box-shadow:0 0 0 3px rgba(185,118,47,.15)}
+.compare .col h3{font-family:var(--serif);font-size:22px;color:var(--brand-dk)}
+.compare .col h3 .en{display:block;font-size:13px;color:var(--en);font-weight:500;margin-top:2px}
+.compare .col p{margin-top:10px;font-size:16px}
+
+/* ---------- timeline (process steps) ---------- */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:32px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 18px;position:relative}
+.step::before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:18px;
+  width:32px;height:32px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;font-weight:700;font-size:16px;box-shadow:0 4px 10px rgba(156,95,32,.4)}
+.step h4{font-size:18px;color:var(--brand-dk);margin-top:8px}
+.step h4 .en{display:block;font-size:12px;color:var(--en);font-weight:500}
+.step p{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55;max-width:none}
+.step p .en{display:block;color:var(--en);margin-top:2px}
+
+/* ---------- glyph grid ---------- */
+.glyph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.glyph{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;text-align:center}
+.glyph .sym{font-size:54px;line-height:1;color:var(--brand);min-height:96px;display:flex;align-items:center;justify-content:center}
+.glyph .sym svg{width:90px;height:90px}
+/* shared Dongba glyph ink style */
+svg .dg{fill:none;stroke:#2a2018;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+svg .dgf{fill:#2a2018;stroke:none}
+.ico{width:30px;height:30px;vertical-align:-8px;margin-right:2px}
+.glyph .mean{font-size:20px;font-weight:700;color:var(--brand-dk);margin-top:10px}
+.glyph .mean .en{display:block;font-size:13px;color:var(--en);font-weight:500}
+
+/* ---------- four-hole binding CSS diagram ---------- */
+.binddiag{display:flex;gap:30px;align-items:center;flex-wrap:wrap;margin-top:24px;
+  background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px}
+.book{position:relative;width:150px;height:210px;background:var(--paper-2);border:1px solid var(--line);
+  border-radius:4px 10px 10px 4px;box-shadow:inset 0 0 0 8px #fff,0 8px 22px rgba(93,56,32,.16)}
+.book .spine{position:absolute;left:0;top:0;width:14px;height:100%;background:var(--brand);border-radius:4px 0 0 4px}
+.book .hole{position:absolute;left:24px;width:11px;height:11px;background:var(--ink);border-radius:50%}
+.book .hole.h1{top:24px}.book .hole.h2{top:78px}.book .hole.h3{top:131px}.book .hole.h4{top:185px}
+.book .stitch{position:absolute;left:29px;width:3px;background:var(--accent-dk)}
+.binddiag .legend{flex:1;min-width:220px}
+.binddiag .legend li{margin:7px 0;list-style:none;padding-left:26px;position:relative}
+.binddiag .legend li b{color:var(--brand-dk)}
+/* schematic detail: hole numbers, spine loops, connecting stitches */
+.book .num{position:absolute;left:40px;font-size:12px;font-weight:700;color:var(--brand-dk);line-height:1}
+.book .num.n1{top:24px}.book .num.n2{top:78px}.book .num.n3{top:131px}.book .num.n4{top:185px}
+.book .loop{position:absolute;left:6px;width:20px;height:3px;background:var(--accent);border-radius:2px}
+.book .loop.l1{top:28px}.book .loop.l2{top:82px}.book .loop.l3{top:135px}.book .loop.l4{top:189px}
+.book .stitch.s1{top:30px;height:54px}
+.book .stitch.s2{top:84px;height:53px}
+.book .stitch.s3{top:137px;height:54px}
+
+/* ---------- section sub-heading ---------- */
+.subhead{font-family:var(--serif);font-size:22px;color:var(--brand-dk);margin-top:34px}
+.subhead .en{font-size:14px;color:var(--en);font-weight:500;margin-left:8px}
+
+/* ---------- how-to numbered steps ---------- */
+.howto{list-style:none;counter-reset:hstep;margin-top:32px;display:grid;gap:16px}
+.howto>li{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px 26px 22px 78px;
+  display:grid;grid-template-columns:1fr 150px;gap:26px;align-items:center}
+.howto>li::before{counter-increment:hstep;content:counter(hstep);position:absolute;left:22px;top:22px;width:42px;height:42px;
+  background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:800;font-size:21px;box-shadow:0 5px 12px rgba(156,95,32,.4)}
+.howto .body{min-width:0}
+.howto .fig{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}
+.howto .fig svg{width:100%;height:auto;display:block}
+.howto h4{font-family:var(--serif);font-size:20px;color:var(--brand-dk)}
+.howto h4 .en{font-family:var(--sans);color:var(--en);font-weight:500;font-size:14px;margin-left:8px}
+.howto p{margin-top:8px;max-width:none;font-size:16px}
+.howto p .en{display:block;font-size:14px;margin-top:3px}
+.howto .tip{margin-top:12px;font-size:14px;color:var(--accent-dk);background:var(--paper-2);border-radius:8px;padding:8px 13px}
+.howto .tip .en{display:block;color:var(--en);margin-top:2px}
+
+/* ---------- badges ---------- */
+.badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.badge{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:10px;
+  padding:12px 18px;font-size:15px}
+.badge b{color:var(--brand-dk)}
+.badge .en{display:block;font-size:12px}
+
+/* ---------- CTA button ---------- */
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:13px 26px;border-radius:30px;
+  font-size:16px;font-weight:600;margin-top:22px;box-shadow:0 8px 20px rgba(156,95,32,.35);transition:background .15s}
+.btn:hover{background:var(--accent-dk);text-decoration:none}
+
+/* ---------- footer ---------- */
+.footer{background:var(--brand-dk);color:#e9d8c5;padding:40px 0 30px;margin-top:10px}
+.footer .wrap{display:flex;gap:30px;flex-wrap:wrap;justify-content:space-between}
+.footer h4{color:#fff;font-family:var(--serif);font-size:17px;margin-bottom:8px}
+.footer a{color:#f0d8bf}
+.footer .note{font-size:13px;max-width:520px;color:#d8c3a8}
+.footer .copy{font-size:12px;color:#c2a886;margin-top:18px;width:100%;border-top:1px solid rgba(255,255,255,.12);padding-top:16px}
+
+/* ---------- stat band ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:34px}
+.stat-cell{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 20px;text-align:center}
+.stat-cell .big{font-family:var(--serif);font-size:44px;font-weight:800;color:var(--accent-dk);line-height:1}
+.stat-cell .lbl{margin-top:10px;font-size:15px;color:var(--muted)}
+.stat-cell .lbl .en{display:block;font-size:12px}
+
+/* ---------- pull quote ---------- */
+.pullquote{margin:0;padding:40px 0}
+.pullquote blockquote{font-family:var(--serif);font-size:32px;line-height:1.45;color:var(--brand-dk);font-weight:700;max-width:880px}
+.pullquote blockquote .en{display:block;font-family:var(--sans);font-size:18px;color:var(--muted);font-weight:500;margin-top:10px}
+.pullquote cite{display:block;margin-top:14px;font-style:normal;color:var(--accent-dk);font-size:15px}
+
+/* ---------- gallery ---------- */
+.gallery-grid{column-count:3;column-gap:18px;margin-top:30px}
+.gallery-item{break-inside:avoid;margin-bottom:18px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(93,56,32,.12)}
+.gallery-item img{width:100%}
+.gallery-item .cap{padding:12px 14px;font-size:13px;color:var(--muted)}
+.gallery-item .cap b{color:var(--brand-dk);display:block;font-size:14px}
+.gallery-item .cap .en{color:var(--en)}
+
+/* ---------- extracted glyph grid ---------- */
+.glyphgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-top:30px}
+.glyphcell{position:relative;display:block;background:#fff;border:1px solid var(--line);border-radius:12px;
+  overflow:hidden;box-shadow:0 6px 16px rgba(93,56,32,.10);transition:transform .15s,box-shadow .15s}
+.glyphcell:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(93,56,32,.20);text-decoration:none}
+.glyphcell img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.glyphcell span{position:absolute;left:8px;top:8px;background:rgba(36,28,21,.72);color:#fff;font-size:12px;
+  font-weight:700;padding:2px 9px;border-radius:20px;letter-spacing:.5px}
+
+/* ---------- link list (sources) ---------- */
+.linklist{margin-top:24px;border-top:1px solid var(--line)}
+.linklist .row{display:flex;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.linklist .row .tag{flex:0 0 130px;font-weight:700;color:var(--brand-dk);font-size:14px}
+.linklist .row .lk{flex:1}
+.linklist .row .lk a{word-break:break-all;font-size:14px}
+.linklist .row .lk .d{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+
+/* ---------- scroll reveal (only active when JS adds .js to <html>) ---------- */
+.js .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ---------- keyboard focus visibility (a11y) ---------- */
+a:focus-visible,button:focus-visible,.card:focus-visible,.glyphcell:focus-visible{
+  outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.nav .links a:focus-visible{outline-color:#fff;outline-offset:2px}
+
+/* ---------- respect reduced-motion preference ---------- */
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .js .reveal{opacity:1 !important;transform:none !important}
+}
+
+/* ---------- back to top ---------- */
+#toTop{position:fixed;right:22px;bottom:22px;z-index:60;width:46px;height:46px;border:0;border-radius:50%;
+  background:var(--brand);color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 22px rgba(0,0,0,.3);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;transform:translateY(8px)}
+#toTop.show{opacity:1;pointer-events:auto;transform:none}
+#toTop:hover{background:var(--accent-dk)}
+
+/* ---------- responsive ---------- */
+@media (max-width:780px){
+  .nav .burger{display:block}
+  .nav .links{display:none;flex-direction:column;width:100%;gap:2px;padding-bottom:10px}
+  .nav.open .links{display:flex}
+  .nav .links a{width:100%}
+  .nav .links a small{text-align:left;display:inline;margin-left:6px}
+  .hero h1{font-size:38px}.hero h1 .en{font-size:21px}.hero .tag{font-size:17px}
+  .section{padding:46px 0}.section h2{font-size:27px}
+  .card-grid,.compare,.split,.timeline,.glyph-grid,.stats{grid-template-columns:1fr}
+  .split.rev .txt{order:0}
+  .timeline{gap:26px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .gallery-grid{column-count:1}
+  .pullquote blockquote{font-size:25px}
+  .binddiag{flex-direction:column;align-items:flex-start}
+  .howto>li{grid-template-columns:1fr}
+  .howto .fig{max-width:200px;justify-self:start}
+  .glyphgrid{grid-template-columns:repeat(3,1fr)}
+  .glyph-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:1080px) and (min-width:781px){
+  .gallery-grid{column-count:2}
+  .glyphgrid{grid-template-columns:repeat(4,1fr)}
+}
